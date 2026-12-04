@@ -1,0 +1,239 @@
+
+========================================================================
+ SIGIC | Gerenciamento da Infraestrutura da Colônia Aurora
+========================================================================
+  1) Visualizar a rede da colônia
+  2) Consultar um módulo
+  3) Caminho mínimo entre dois módulos (Dijkstra)
+  4) Explorar a rede (BFS e DFS)
+  5) Detectar conexões e módulos críticos
+  6) Distribuição de energia e eficiência da rede
+  7) Simular situações operacionais
+  8) Modelo matemático e otimização
+  9) Demonstração completa
+  0) Sair
+
+Escolha uma opção: 
+========================================================================
+ 1. REDE DA COLÔNIA
+========================================================================
+Módulos (vértices): 8 | Conexões (arestas): 11
+
+Módulos:
+  ENE  Armazenamento de Energia  prioridade 1 |  2.0 kW | ativo
+  CTR  Centro de Controle        prioridade 2 |  5.0 kW | ativo
+  OXI  Produção de Oxigênio      prioridade 1 | 14.0 kW | ativo
+  HAB  Habitação                 prioridade 1 | 10.0 kW | ativo
+  MED  Suporte Médico            prioridade 2 |  6.0 kW | ativo
+  AGR  Agricultura               prioridade 3 | 12.0 kW | ativo
+  LAB  Laboratório Científico    prioridade 4 |  9.0 kW | em manutenção
+  COM  Comunicação               prioridade 3 |  4.0 kW | em alerta
+
+Lista de adjacência (vizinho: distância em metros):
+  ENE -> CTR: 45, OXI: 54, HAB: 81
+  CTR -> ENE: 45, HAB: 50, COM: 55, MED: 76
+  OXI -> ENE: 54, AGR: 52, HAB: 72
+  HAB -> ENE: 81, CTR: 50, MED: 38, AGR: 56, OXI: 72
+  MED -> CTR: 76, HAB: 38
+  AGR -> HAB: 56, OXI: 52, LAB: 65
+  LAB -> AGR: 65
+  COM -> CTR: 55
+
+Matriz de adjacência (distância em metros; 0 = sem conexão):
+         ENE  CTR  OXI  HAB  MED  AGR  LAB  COM
+  ENE      0   45   54   81    0    0    0    0
+  CTR     45    0    0   50   76    0    0   55
+  OXI     54    0    0   72    0   52    0    0
+  HAB     81   50   72    0   38   56    0    0
+  MED      0   76    0   38    0    0    0    0
+  AGR      0    0   52   56    0    0   65    0
+  LAB      0    0    0    0    0   65    0    0
+  COM      0   55    0    0    0    0    0    0
+
+========================================================================
+ 2. CONSULTA DE MÓDULO: MED
+========================================================================
+Nome:                Suporte Médico
+Função:              atendimento médico e monitoramento de saúde
+Posição na base:     x = 115 m, y = 5 m
+Consumo energético:  6.0 kW
+Prioridade:          2 (1 = essencial à sobrevivência)
+Armazenamento:       20 kWh de reserva
+Comunicação:         15 mensagens por hora
+Status operacional:  ativo
+Conexões diretas:
+  CTR (Centro de Controle): 76 m, 8 ms
+  HAB (Habitação): 38 m, 2 ms
+Rota de energia:     ENE -> HAB -> MED (119 m)
+
+========================================================================
+ 3. CAMINHO MÍNIMO: ENE -> MED
+========================================================================
+De Armazenamento de Energia para Suporte Médico
+
+Menor distância (Dijkstra):  ENE -> HAB -> MED
+   119 m de cabo | perda de 56 W ao entregar 6.0 kW (0.94%)
+Menor tempo de dados (Dijkstra):  ENE -> CTR -> HAB -> MED
+   6 ms de transmissão
+Menos saltos (BFS):  ENE -> CTR -> MED
+   2 conexões percorridas
+
+========================================================================
+ 3. CAMINHO MÍNIMO: COM -> MED
+========================================================================
+De Comunicação para Suporte Médico
+
+Menor distância (Dijkstra):  COM -> CTR -> MED
+   131 m de cabo | perda de 62 W ao entregar 6.0 kW (1.03%)
+Menor tempo de dados (Dijkstra):  COM -> CTR -> HAB -> MED
+   5 ms de transmissão
+Menos saltos (BFS):  COM -> CTR -> MED
+   2 conexões percorridas
+
+========================================================================
+ 4. EXPLORAÇÃO DA REDE A PARTIR DE ENE
+========================================================================
+BFS (busca em largura), por camadas:
+  0 salto(s): ENE
+  1 salto(s): CTR, OXI, HAB
+  2 salto(s): COM, MED, AGR
+  3 salto(s): LAB
+
+DFS (busca em profundidade), ordem de visita:
+  ENE -> CTR -> HAB -> MED -> AGR -> OXI -> LAB -> COM
+
+Módulos alcançados: 8 de 8 -> rede CONECTADA
+
+========================================================================
+ 5. CONEXÕES E MÓDULOS CRÍTICOS
+========================================================================
+Conexões críticas (sem rota alternativa): 2
+  CTR <-> COM (55 m, 1 ms)
+  AGR <-> LAB (65 m, 5 ms)
+Módulos críticos (se pararem, isolam outros): 2
+  CTR (Centro de Controle)
+  AGR (Agricultura)
+
+========================================================================
+ 6. DISTRIBUIÇÃO DE ENERGIA E EFICIÊNCIA DA REDE
+========================================================================
+Origem: ENE (Armazenamento de Energia) | cabos de 16 mm² | 400 V
+
+  Módulo Rota de menor distância     Dist.    Carga    Perda  Perda %
+  CTR    ENE -> CTR                   45 m   5.0 kW     15 W    0.30%
+  OXI    ENE -> OXI                   54 m  14.0 kW    139 W    0.99%
+  HAB    ENE -> HAB                   81 m  10.0 kW    106 W    1.06%
+  MED    ENE -> HAB -> MED           119 m   6.0 kW     56 W    0.94%
+  AGR    ENE -> OXI -> AGR           106 m  12.0 kW    200 W    1.67%
+  LAB    ENE -> OXI -> AGR -> LAB    171 m   9.0 kW    182 W    2.02%
+  COM    ENE -> CTR -> COM           100 m   4.0 kW     21 W    0.53%
+
+Carga entregue: 60.0 kW | perda total: 719 W | eficiência da rede: 98.82%
+Simplificação: cada entrega é calculada separadamente, sem somar correntes
+nos trechos compartilhados.
+
+========================================================================
+ 7a. SIMULAÇÃO: FALHA NA CONEXÃO ENE <-> HAB
+========================================================================
+A rede continua conectada: há rota alternativa.
+  HAB: nova rota ENE -> CTR -> HAB (95 m, antes 81 m, +14 m)
+  MED: nova rota ENE -> CTR -> MED (121 m, antes 119 m, +2 m)
+
+========================================================================
+ 7a. SIMULAÇÃO: FALHA NA CONEXÃO AGR <-> LAB
+========================================================================
+ALERTA: módulos SEM ENERGIA: LAB (Laboratório Científico)
+  Carga desligada: 9.0 kW. Esta é uma conexão crítica.
+
+========================================================================
+ 7b. SIMULAÇÃO: RACIONAMENTO COM 40 kW DISPONÍVEIS
+========================================================================
+Consumo total da base: 62 kW. Atendimento por ordem de prioridade:
+
+  prioridade 1 | ENE Armazenamento de Energia   2.0 kW  LIGADO
+  prioridade 1 | HAB Habitação                 10.0 kW  LIGADO
+  prioridade 1 | OXI Produção de Oxigênio      14.0 kW  LIGADO
+  prioridade 2 | CTR Centro de Controle         5.0 kW  LIGADO
+  prioridade 2 | MED Suporte Médico             6.0 kW  LIGADO
+  prioridade 3 | COM Comunicação                4.0 kW  DESLIGADO
+  prioridade 3 | AGR Agricultura               12.0 kW  DESLIGADO
+  prioridade 4 | LAB Laboratório Científico     9.0 kW  DESLIGADO
+
+Potência usada: 37 de 40 kW | desligados: COM, AGR, LAB
+
+========================================================================
+ 7c. SIMULAÇÃO: EXPANSÃO ORGANIZADA DA REDE
+========================================================================
+Rede atual:
+Conexões críticas (sem rota alternativa): 2
+  CTR <-> COM (55 m, 1 ms)
+  AGR <-> LAB (65 m, 5 ms)
+Módulos críticos (se pararem, isolam outros): 2
+  CTR (Centro de Controle)
+  AGR (Agricultura)
+
+Conexões propostas: LAB <-> MED (96 m, 4 ms); COM <-> HAB (92 m, 5 ms)
+Cabo adicional: 188 m
+
+Rede após a expansão:
+Conexões críticas (sem rota alternativa): 0
+Módulos críticos (se pararem, isolam outros): 0
+  Nenhum ponto único de falha: toda conexão tem rota alternativa.
+
+========================================================================
+ 8. MODELO MATEMÁTICO: PERDA DE ENERGIA E SEÇÃO ÓTIMA DO CABO
+========================================================================
+Perda em uma conexão:  Pperda = rho * 2L * P² / (A * V²)
+  rho = 1.68e-08 ohm.m (cobre) | V = 400 V | A = 16 mm²
+  L = distância da conexão (m) | P = potência entregue (W)
+
+A perda cresce em linha reta com a distância (exemplo: 10 kW):
+  L =  50 m ->   65.6 W
+  L = 100 m ->  131.3 W
+  L = 150 m ->  196.9 W
+  L = 200 m ->  262.5 W
+e com o quadrado da potência (exemplo: 100 m):
+  P =  5.0 kW ->   32.8 W
+  P = 10.0 kW ->  131.3 W
+  P = 20.0 kW ->  525.0 W
+
+Otimização da seção do cabo (cálculo diferencial):
+  E(A) = c*2L*A + rho*2L*I²*T/A      energia do cabo + energia perdida
+  E'(A) = 0  ->  A* = I * raiz(rho*T/c)
+  T = 43800 h (5 anos) | c = 2.0e+09 Wh por m³ de cabo
+
+Exemplo: conexão ENE -> OXI (54 m, 14.0 kW, I = 35.0 A)
+  A =    6 mm² -> E =   17521 kWh
+  A =   10 mm² -> E =   11895 kWh
+  A =   16 mm² -> E =    9540 kWh
+  A =   25 mm² -> E =    9294 kWh
+  A =   35 mm² -> E =   10341 kWh
+  A =   50 mm² -> E =   12747 kWh
+  Seção ótima pela derivada:  A* = 21.2 mm² (E = 9171 kWh)
+  Conferência numérica:       A  = 21.2 mm²
+
+Seção ótima por módulo (depende da corrente, não da distância):
+  CTR:  5.0 kW, 12.5 A -> A* =  7.6 mm²
+  OXI: 14.0 kW, 35.0 A -> A* = 21.2 mm²
+  HAB: 10.0 kW, 25.0 A -> A* = 15.2 mm²
+  MED:  6.0 kW, 15.0 A -> A* =  9.1 mm²
+  AGR: 12.0 kW, 30.0 A -> A* = 18.2 mm²
+  LAB:  9.0 kW, 22.5 A -> A* = 13.6 mm²
+  COM:  4.0 kW, 10.0 A -> A* =  6.1 mm²
+
+========================================================================
+ SIGIC | Gerenciamento da Infraestrutura da Colônia Aurora
+========================================================================
+  1) Visualizar a rede da colônia
+  2) Consultar um módulo
+  3) Caminho mínimo entre dois módulos (Dijkstra)
+  4) Explorar a rede (BFS e DFS)
+  5) Detectar conexões e módulos críticos
+  6) Distribuição de energia e eficiência da rede
+  7) Simular situações operacionais
+  8) Modelo matemático e otimização
+  9) Demonstração completa
+  0) Sair
+
+Escolha uma opção: 
+SIGIC encerrado.

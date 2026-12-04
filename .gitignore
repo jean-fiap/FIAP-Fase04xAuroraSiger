@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+
+# ferramentas de build, roteiro e pacote (nao fazem parte do repositorio)
+tools/
+roteiro_video.md
+*.zip
